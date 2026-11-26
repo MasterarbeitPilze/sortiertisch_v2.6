@@ -1,0 +1,408 @@
+<!DOCTYPE html><html lang="de"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Pilze sortieren – V2.5</title>
+<style>
+:root{--bg:#f4f7f3;--white:#fff;--ink:#1c3023;--muted:#526459;--line:#cbd8ce;--accent:#236543;--pale:#e9f5ed;--good:#257649;--orange:#986005;--red:#a12c3a;--shadow:0 2px 12px #14291c13}*[hidden]{display:none!important}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 system-ui,-apple-system,"Segoe UI",sans-serif}header,main{max-width:1500px;margin:auto;padding:14px 20px}h1{font-size:clamp(1.45rem,2.8vw,2rem);margin:0}h2{font-size:1.2rem;margin:0 0 6px}h3{font-size:1rem;margin:0}p{margin:.4em 0}button{font:inherit;font-weight:700;border:0;border-radius:9px;padding:9px 13px;background:var(--accent);color:#fff;cursor:pointer}button:hover:not(:disabled){filter:brightness(.94)}button:focus-visible,[tabindex]:focus-visible{outline:3px solid #5a92e5;outline-offset:2px}button:disabled{cursor:default;opacity:.48}button.secondary{background:#e6eee8;color:var(--ink)}button.tiny{padding:5px 9px;font-size:.8rem}button.outline{background:#fff;border:1px solid #a9bcb0;color:var(--ink)}button.selected{background:#235f43;color:#fff;border-color:#235f43}button.letter{min-width:36px;padding:6px 9px}button:disabled.locked{opacity:1;background:#daeede;color:#1e6239}.panel{background:#fff;border:1px solid var(--line);border-radius:13px;padding:14px;box-shadow:var(--shadow);margin-bottom:12px}.muted{color:var(--muted)}.small{font-size:.84rem}.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0)}.toolbar,.actions{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}.actions{margin:16px 0}.progress-wrap{flex:1;min-width:220px}.bar{height:9px;border-radius:20px;overflow:hidden;background:#e0e9e1;margin-top:4px}.bar>div{height:100%;background:var(--accent);transition:width .15s}.intro-hint{background:#f0f6ef;border-left:4px solid var(--accent);padding:9px 12px;border-radius:7px}.current{display:flex;gap:12px;align-items:center;flex-wrap:wrap}.current img{width:min(220px,65vw);height:190px;object-fit:contain;background:#edf1ed;border-radius:10px;cursor:grab;touch-action:pan-y}.current img:active{cursor:grabbing}.current-info{flex:1;min-width:230px}.groups{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}.group{border:2px dashed #b9cbbd;background:white;border-radius:12px;padding:9px;min-width:0;min-height:170px;transition:background .15s,border .15s}.group.hover,.group.pick-target{border-color:#236543;background:#e4f4e9}.group.green{border:2px solid var(--good);background:#f2fbf4}.group.orange{border:2px solid #bc8325;background:#fff9ec}.group.red{border:2px solid var(--red);background:#fff5f5}.group.pending{border-color:#7f9e91}.group-head{display:flex;align-items:center;justify-content:space-between;gap:5px;flex-wrap:wrap}.group-head strong{font-size:1rem}.status{font-size:.8rem;font-weight:650;display:block;margin:6px 0}.status.green{color:#21623a}.status.orange{color:#8a5400}.status.red{color:#a12c3a}.status.pending{color:#587266}.thumbs{display:flex;flex-wrap:wrap;gap:6px;min-height:77px;align-content:start;margin:9px 0}.thumb-box{position:relative;flex:0 0 auto}.thumb{display:block;width:74px;height:74px;border-radius:8px;object-fit:cover;border:1px solid #d3ddd5;cursor:grab;touch-action:pan-y;user-select:none;-webkit-user-drag:none}.thumb-box.pick .thumb{outline:3px solid #245e99;outline-offset:1px}.thumb-mark{position:absolute;right:-2px;bottom:-2px;border-radius:5px;background:white;padding:0 4px;font-weight:800;font-size:.82rem;border:1px solid #aaa;pointer-events:none}.empty{font-size:.85rem;color:var(--muted);padding:10px 2px}.help{margin-top:7px;padding:9px;background:#fff;border:1px solid #d5ded6;border-radius:9px}.help summary,.description-details summary{cursor:pointer;font-weight:700;color:#235b42}.hint-list{padding-left:22px;margin:7px 0}.chips{display:flex;gap:5px;flex-wrap:wrap}.chip{background:#f2f4f2;border:1px solid #cdd9ce;border-radius:8px;font-size:.85rem;padding:4px 8px}.cards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:12px}.card{border:2px solid #b9cdbd;border-radius:11px;background:#fff;padding:9px;min-width:0;cursor:grab;touch-action:pan-y;user-select:none}.card.used{background:#e9ece9;border-color:#b7c3b9}.card.correct{background:#e4f3e7;border-color:#25834f;cursor:default}.card.wrong{background:#fff2dc;border-color:#bd852c}.card.active{outline:3px solid #5c91c6;outline-offset:1px}.card h3{margin:0 0 6px;font-size:1rem}.card .assigned{display:block;font-size:.79rem;font-weight:700;color:#50645a;margin-top:7px}.description-row{display:grid;grid-template-columns:94px 1fr;gap:4px;margin:5px 0;font-size:.87rem}.description-row>strong{font-weight:800;color:#1d3326}.term{border:0;border-bottom:1.5px dashed #5a8070;background:transparent;color:inherit;padding:0;border-radius:0;font-weight:inherit;cursor:help}.term:hover{background:#e9f5ed}.choices{display:flex;gap:4px;flex-wrap:wrap;margin-top:8px}.description-details{margin-top:9px;border:1px solid #d1dfd3;border-radius:8px;background:#fff;padding:8px}.description-details[open]{padding-bottom:10px}.phase-message{font-weight:700;padding:9px 0}.phase-message.good{color:#20653e}.phase-message.warn{color:#955906}.phase-message.error{color:#a12c3a}.notice{border-left:3px solid #6c9a76;padding:7px 11px;background:#f2f8f2;font-size:.9rem;margin-top:8px}.checklist{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;margin:7px 0 0}.checklist>div{border-radius:8px;background:#f4f7f3;padding:6px 9px;font-size:.89rem}.training .group{border-style:solid}.training .thumb{width:76px;height:76px;cursor:grab;touch-action:auto;-webkit-user-drag:element}.training-badge{position:absolute;left:2px;right:2px;bottom:2px;background:#e0f4e5;color:#195d36;border:1px solid #408b5c;border-radius:5px;font-weight:800;text-align:center;font-size:.75rem;pointer-events:none}.transfer-toggle{margin-top:4px;width:100%;padding:4px;font-size:.72rem;font-weight:750;white-space:nowrap}.training-head{background:#eaf5ed;border-radius:8px;padding:8px;margin:8px 0}.training-head strong{display:block;font-size:1.07rem}.training-count{font-size:.79rem;color:#245c3b}.modal{position:fixed;inset:0;background:#0a130ee6;z-index:100;display:none;align-items:center;justify-content:center;padding:18px}.modal.open{display:flex}.modal img{max-width:90vw;max-height:85vh;object-fit:contain;border-radius:9px}.modal .close{position:absolute;top:15px;right:17px;background:#fff;color:#172c20}.term-dialog{position:fixed;inset:0;z-index:110;background:#0009;display:none;align-items:center;justify-content:center;padding:15px}.term-dialog.open{display:flex}.term-inner{background:white;border-radius:14px;padding:20px;max-width:380px;width:100%;box-shadow:0 10px 30px #0003}.term-inner button{float:right}.pointer-ghost{position:fixed;z-index:200;pointer-events:none;transform:translate(-50%,-50%);background:white;border:2px solid #326a4b;border-radius:10px;box-shadow:0 8px 23px #0004;padding:8px;max-width:240px;max-height:140px;overflow:hidden;font-size:.9rem}.pointer-ghost img{width:78px;height:78px;object-fit:cover}.highlight-preview{position:fixed;bottom:12px;right:12px;z-index:45;background:#fff;border:1px solid #a8bbaa;box-shadow:0 7px 23px #0002;border-radius:12px;padding:8px;display:none}.highlight-preview img{max-width:min(35vw,300px);max-height:34vh;object-fit:contain}.highlight-preview.open{display:block}.highlight-preview button{position:absolute;right:3px;top:3px;padding:4px 7px}.training .highlight-preview{display:none!important}@media(max-width:1050px){.groups,.cards{grid-template-columns:repeat(4,minmax(0,1fr))}.thumb{width:65px;height:65px}.training .thumb{width:67px;height:67px}.description-row{grid-template-columns:1fr;gap:0}.description-row>strong{display:block}}@media(max-width:700px){header,main{padding:10px}.groups,.cards{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}.thumb{width:68px;height:68px}.training .thumb{width:68px;height:68px}.checklist{grid-template-columns:1fr}.current img{height:160px}.card{font-size:.9rem}}
+
+/* V2.5: one readable card at a time; responsive feedback and stable dragging */
+html{-webkit-tap-highlight-color:transparent}
+img,.card,.thumb-box{-webkit-user-select:none;user-select:none}
+.current img,.thumb,.card{-webkit-user-drag:none}
+.current img,.thumb{touch-action:pan-y}
+.single-card-bank{display:block!important;margin-top:10px;max-width:900px}
+.single-card-bank .current-card{cursor:grab;padding:15px 18px;background:#f8fbf7;border:2px solid #97b5a2;max-width:900px}
+.single-card-bank .current-card h3{font-size:1.16rem}
+.single-card-bank .description-row{grid-template-columns:minmax(145px,175px) minmax(0,1fr);gap:12px;font-size:1rem;line-height:1.52;margin:8px 0}
+.single-card-bank .description-row>strong{font-weight:800}
+.queue-progress{font-weight:750;margin:3px 0 11px;color:#345945}
+.queue-complete{background:#eaf6ed;border:1px solid #a4d1b1;border-radius:8px;padding:14px;font-weight:700}
+.skip-btn{margin-top:12px;min-width:200px}
+.assigned-card{margin-top:7px;background:#f0f2f0;border:1px solid #c8d6ca;border-radius:8px;padding:7px 9px}
+.assigned-card.locked{background:#e6f4e8;border-color:#a1d2ad}
+.wrong-history{margin-top:9px;background:#fff1d4;border-left:4px solid #b57619;border-radius:6px;padding:8px 9px;font-size:.85rem;color:#6e4300;font-weight:650}
+.group.available-target{cursor:pointer}
+.group.available-target:hover{border-color:#36764b}
+.phase-message.good{border:2px solid #70bc84;border-radius:12px;background:#e7f6ea;padding:18px;font-size:1.22rem;margin-top:12px}
+.phase-message.warn{background:#fff5df;border-left:5px solid #ca9731;border-radius:8px;padding:11px 14px;margin-top:10px}
+.general-help{border:3px solid #6eac7f;box-shadow:0 8px 20px #23553620;background:#f4fbf4}
+.general-help h2{font-size:1.38rem}
+.general-help .checklist>div{background:white;border:1px solid #c7dfcc;padding:9px}
+.description-row{grid-template-columns:minmax(112px,136px) minmax(0,1fr);gap:8px}
+.description-row>strong{overflow-wrap:anywhere}
+.group .thumb-box .outline{white-space:normal;line-height:1.1}
+@media(max-width:700px){.single-card-bank .description-row{grid-template-columns:1fr;gap:1px}.single-card-bank .current-card{padding:11px}.skip-btn{width:100%}}
+
+/* V2.5 – guidance, compact thumbnails and phase controls */
+.thumb-zoom{position:absolute;top:3px;right:3px;width:25px;height:25px;min-width:25px;border:1px solid #9db5a1;border-radius:50%;background:#fff;color:#164b34;padding:0;display:grid;place-items:center;z-index:2;font-size:1.04rem;line-height:1;box-shadow:0 1px 5px #0002}
+.thumb-zoom:hover{background:#e8f4eb}
+.app-tools{display:flex;justify-content:flex-end;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:12px}
+.app-tools button{font-size:.86rem}
+.app-overlay{position:fixed;inset:0;z-index:300;background:rgba(9,24,16,.68);display:none;align-items:center;justify-content:center;padding:16px;overflow:auto}
+.app-overlay.open{display:flex}
+.app-dialog{background:#fff;color:#203625;border-radius:18px;border:1px solid #d5e0d6;box-shadow:0 22px 65px #0005;padding:clamp(20px,3vw,34px);width:min(590px,100%);max-height:92vh;overflow:auto}
+.app-dialog h2{font-size:clamp(1.35rem,3vw,1.8rem);margin:0 0 12px}
+.app-dialog .lead{font-size:1.05rem;margin-bottom:15px}
+.app-dialog ul{padding-left:22px;line-height:1.7}
+.app-dialog .steps{background:#f0f6f1;border-radius:10px;padding:13px 15px;margin:12px 0}
+.app-dialog .dialog-action{display:block;width:100%;margin-top:16px}
+.app-dialog .hero-icon{font-size:3.4rem;line-height:1;text-align:center;margin:8px 0 12px}
+.app-dialog .center{text-align:center}
+.app-dialog .soft-note{font-size:.9rem;color:#43604d}
+.card-assigned-interactive{cursor:grab}
+.card-assigned-interactive:hover{outline:2px solid #89b39a}
+.training-checks{display:grid;gap:8px;margin:14px 0}
+.training-checks label{display:flex;align-items:flex-start;gap:9px;padding:10px 12px;border:1px solid #cbd9ce;border-radius:9px;background:#f8faf8;cursor:pointer}
+.training-checks input{width:18px;height:18px;flex:0 0 auto;margin-top:3px;accent-color:#236543}
+.training-help details{border:1px solid #cbd9ce;border-radius:9px;padding:9px 12px;background:#fff;margin:7px 0}
+.training-help summary{cursor:pointer;font-weight:700}
+.training-help p{font-size:.91rem}
+.training-complete{margin-top:12px;padding:12px;border-radius:10px;background:#e7f5eb}
+@media (max-width:700px){.app-dialog{padding:18px}.app-tools{justify-content:space-between}}
+
+/* V2.6: ruhige Einführungen und kompakte ML4Kids-Ansicht */
+.app-dialog .steps-ordered{padding-left:23px;margin:12px 0 16px;line-height:1.55}
+.app-dialog .steps-ordered li{padding-left:3px;margin:8px 0}
+.app-dialog .steps-ordered li::marker{font-weight:750;color:#254d35}
+.app-dialog .help-list{display:grid;gap:10px;margin-top:8px}
+.app-dialog .help-item{display:flex;align-items:flex-start;gap:10px;font-size:.92rem}
+.app-dialog .help-item .help-icon{width:24px;flex-shrink:0;text-align:center;color:#506657}
+.app-dialog .welcome-list{display:grid;gap:12px;margin:18px 0}
+.app-dialog .welcome-list>div{display:flex;gap:12px;align-items:center}
+.app-dialog .welcome-list span:first-child{width:24px;flex-shrink:0;text-align:center}
+.training .group{min-height:0;padding:8px}
+.training .training-head{margin:5px 0 6px;padding:6px 8px}
+.training .training-head strong{font-size:1.02rem}
+.training .thumbs{margin:6px 0 2px;gap:5px;min-height:0}
+.training-lookup{margin:12px 0 2px;border:1px solid #cbd9ce;background:#f8faf8;border-radius:10px;padding:10px 12px}
+.training-lookup summary{font-weight:750;color:#235b42;cursor:pointer}
+.training-lookup .lookup-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;margin-top:12px}
+.training-lookup .lookup-item{padding:9px;background:#fff;border:1px solid #e0e8e2;border-radius:8px;font-size:.88rem}
+.training-lookup .lookup-item strong{display:block;color:#1c3023;margin-bottom:3px}
+@media(max-width:700px){.training-lookup .lookup-grid{grid-template-columns:1fr}}
+</style></head><body><header><h1>🍄 Pilze sortieren</h1><p class="muted">Von Pilzbildern zu Trainingsdaten für eine Bild-KI</p></header><main>
+<div class="app-tools"><span class="small muted" id="savedInfo" role="status">Fortschritt wird auf diesem Gerät gespeichert.</span><button class="outline tiny" type="button" id="showTask">Aufgabe anzeigen</button><button class="secondary tiny" type="button" id="restartBtn">Neu beginnen</button></div>
+<section class="panel"><h2 id="phaseTitle"></h2><div id="phaseIntro" class="small muted" hidden></div><div id="phaseNotice" aria-live="polite"></div></section>
+<section id="bankSection" class="panel" hidden><h2 id="bankTitle"></h2><p id="bankIntro" class="muted"></p><div class="toolbar"><div class="small muted">Eine Karte nach der anderen</div><button id="undoCardBtn" class="secondary tiny" type="button" disabled>↶ Rückgängig</button></div><div class="cards" id="bank"></div></section>
+<section id="phase1Current" class="panel"><div class="toolbar"><div class="progress-wrap"><strong id="imageProgress">Bild 1 von 40</strong><div class="bar"><div id="progressFill"></div></div></div><button class="secondary" id="undoBtn">↶ Rückgängig</button></div><div class="current" id="currentWrap"><img id="currentImage" alt="Aktuelles Pilzbild" draggable="false"><div class="current-info"><p><strong>Wohin gehört dieses Bild?</strong></p><p class="muted">Ziehe es zu einer Gruppe oder tippe erst auf das Bild und dann auf die gewünschte Gruppe.</p><button class="outline tiny" id="currentPreview">⌕ Bild größer ansehen</button></div></div></section>
+<section id="generalHelp" class="panel general-help" hidden><div class="toolbar"><h2>🔎 Schau noch einmal genau hin!</h2><button id="toggleGeneralHelp" class="secondary tiny" type="button">Hinweise einklappen</button></div><p class="muted small">Diese Fragen helfen dir, die Pilze noch einmal genauer zu vergleichen.</p><div class="checklist" id="checklist"><div><strong>Form:</strong> Welche Gemeinsamkeiten und Unterschiede erkennst du in der Form der Pilze?</div><div><strong>Stiel:</strong> Kannst du bei allen Pilzen einen deutlichen Stiel erkennen?</div><div><strong>Farbe:</strong> Welche Farben haben die Pilze? Gibt es auffällige Unterschiede?</div><div><strong>Oberfläche:</strong> Sind die Pilze glatt, schuppig, gekräuselt oder wabenartig?</div><div><strong>Hut:</strong> Haben alle Pilze einen erkennbaren Hut? Sehen die Hüte gleich aus?</div></div></section>
+<section class="panel" id="trainingNote" hidden>
+ <h2>Training vorbereiten: Bilder zu ML4Kids übertragen</h2>
+ <p class="muted small">Hake die Schritte ab. Die Checkliste bestätigt deine Arbeit, nicht automatisch den Upload in ML4Kids.</p>
+ <details class="training-lookup" id="trainingLookup"><summary>🔎 Merkmale nachlesen (freiwillig)</summary><div class="lookup-grid" id="lookupGrid"></div></details>
+ <div class="training-checks" id="trainingChecks">
+  <label><input type="checkbox" data-step="0"> <span>ML4Kids-Projekt öffnen.</span></label>
+  <label><input type="checkbox" data-step="1"> <span>Sortiertisch und ML4Kids nebeneinander anzeigen.</span></label>
+  <label><input type="checkbox" data-step="2"> <span>Jedes Bild einmal in die richtige Kategorie ziehen.</span></label>
+  <label><input type="checkbox" data-step="3"> <span>Prüfen: In jeder der acht Kategorien sind fünf Bilder.</span></label>
+ </div>
+ <div class="training-help">
+  <details><summary>Hilfe: Zwei Fenster nebeneinander anzeigen</summary><p>Öffne Sortiertisch und ML4Kids in zwei Browserfenstern. Verkleinere beide Fenster und schiebe eines nach links, eines nach rechts. Unter Windows kannst du auch Windows-Taste + Pfeil links/rechts verwenden. Auf einem Tablet hängt die Darstellung vom Gerät und Browser ab.</p></details>
+  <details><summary>Hilfe: Wie ziehe ich ein Bild nach ML4Kids?</summary><p>Halte ein Bild im Sortiertisch mit der Maus gedrückt. Ziehe es in die passende Trainingskategorie von ML4Kids und lasse es dort los. Kontrolliere, ob es dort angezeigt wird.</p></details>
+ </div>
+ <button id="transferConfirmed" disabled type="button">Alle Bilder übertragen und kontrolliert</button>
+ <div id="transferCompletion" class="training-complete" hidden><strong>Super! Du hast den Transfer bestätigt.</strong><p>Als Nächstes trainierst du dein Bild-KI-Modell in ML4Kids. Folge dazu den Anweisungen in ML4Kids und deiner Lehrkraft.</p></div>
+</section>
+<section class="groups" id="groups" aria-label="Pilzgruppen"></section>
+<div class="actions"><div id="bottomInfo" class="muted"></div><div><button id="checkBtn" hidden></button> <button id="nextBtn" hidden></button></div></div>
+</main><div id="appOverlay" class="app-overlay" role="dialog" aria-modal="true" aria-labelledby="overlayTitle"><div class="app-dialog" id="overlayPanel"><div id="overlayContent"></div><button class="dialog-action" type="button" id="overlayAction">Los geht's</button></div></div>
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-label="Pilzbild vergrößert"><button class="close" id="modalClose" aria-label="Schließen">✕</button><img id="modalImg" alt="Vergrößertes Pilzbild"></div><div class="term-dialog" id="termDialog" role="dialog" aria-modal="true" aria-label="Begriffserklärung"><div class="term-inner"><button class="secondary tiny" id="termClose" aria-label="Schließen">✕</button><h3 id="termTitle"></h3><p id="termText"></p></div></div><div class="highlight-preview" id="preview"><button class="secondary tiny" id="previewClose" aria-label="Schließen">✕</button><img id="previewImg" alt="Vorschau"></div>
+<script>
+'use strict';
+const SPECIES={
+'Bischofsmütze':{files:[1,14,20,27,37],form:'Unregelmäßig geformter Hut mit mehreren Lappen oder Zipfeln; deutlich erkennbarer Stiel.',farbe:'Hell- bis dunkelbrauner Hut, meist hellerer Stiel.',struktur:'Welliger, faltiger Hut (wie zerknittertes Leder).',hilfe:'Die Hüte können sehr unterschiedlich geformt sein, obwohl es sich um dieselbe Pilzart handelt.',kurz:'Brauner, unregelmäßig gelappter und faltiger Hut mit hellerem Stiel.'},
+'Fliegenpilz':{files:[3,9,21,31,38],form:'Rundlicher bis schirmförmiger Hut und deutlich erkennbarer Stiel mit Ring.',farbe:'Roter bis orangeroter Hut, weißer Stiel.',struktur:'Glatter Hut mit weißen, unregelmäßigen Flecken.',kurz:'Roter bis orangeroter Hut mit weißen Flecken und weißem Stiel.'},
+'Herbsttrompete':{files:[4,12,25,30,33],form:'Trichterförmig mit häufig gewelltem Rand. Hut und Stiel gehen ineinander über.',farbe:'Dunkelgrau bis schwarz.',struktur:'Außenseite glatt bis leicht runzelig.',kurz:'Dunkelgrauer bis schwarzer, trichterförmiger Pilz mit gewelltem Rand.'},
+'Krause Glucke':{files:[5,10,22,34,40],form:'Unregelmäßig, stark verzweigt, ohne deutlich abgesetzten Hut oder Stiel.',farbe:'Weißlich bis hellbraun.',struktur:'Viele dünne, gewellte und gekräuselte Teile.',hilfe:'Erinnert an einen zerzausten Badeschwamm oder Blumenkohl.',kurz:'Weißlicher bis hellbrauner Pilz mit vielen dünnen, gekräuselten Teilen, ähnlich einem Badeschwamm.'},
+'Parasol':{files:[11,13,17,24,35],form:'Großer, meist flacher Hut mit langem, schlankem Stiel.',farbe:'Heller Hut mit braunen Schuppen und dunklerer Mitte.',struktur:'Schuppige Hutoberfläche, gemusterter Stiel mit Ring.',hilfe:'Bei jüngeren Pilzen ist der Hut noch gewölbt.',kurz:'Großer, heller Hut mit braunen Schuppen und langem, schlankem Stiel mit Ring.'},
+'Pfifferling':{files:[2,19,26,32,39],form:'Trichterförmig mit häufig gewelltem Rand. Hut und Stiel gehen ineinander über.',farbe:'Hellgelb bis kräftig gelb.',struktur:'An der Hutunterseite verlaufen verzweigte Rippen (Leisten).',kurz:'Gelber, trichterförmiger Pilz mit verzweigten Leisten unter dem Hut.'},
+'Speisemorchel':{files:[7,15,23,29,36],form:'Rundlicher bis eiförmiger Hut und deutlich erkennbarer Stiel.',farbe:'Gelblicher bis brauner Hut, heller Stiel.',struktur:'Hut mit vielen bienenwabenartigen Vertiefungen.',hilfe:'Erinnert an ein Mikrofon mit einer Oberfläche wie eine Bienenwabe.',kurz:'Gelblich-brauner Pilz mit wabenartigem Hut und hellem Stiel.'},
+'Steinpilz':{files:[6,8,16,18,28],form:'Breiter, gewölbter Hut mit kräftigem, bauchigem Stiel.',farbe:'Hell- bis dunkelbrauner Hut, hellerer Stiel.',struktur:'Gleichmäßige Hutoberfläche; schwammartige Hutunterseite mit kleinen Poren.',hilfe:'Der Pilz wirkt insgesamt sehr massig, fast wie aufgebläht.',kurz:'Brauner, gewölbter Hut mit kräftigem, bauchigem Stiel und schwammartiger Hutunterseite.'}
+};
+const IMAGE_ORDER=[6,3,14,30,5,13,39,7,1,19,8,10,9,15,4,11,23,12,17,21,20,16,26,22,31,18,34,32,24,27,25,29,38,28,33,35,36,40,37,2];
+const NAMES=Object.keys(SPECIES);
+// Die Beschreibungen sind absichtlich nicht in Arten-/Bildreihenfolge angeordnet.
+const DESCRIPTIONS=[['A','Pfifferling'],['B','Bischofsmütze'],['C','Krause Glucke'],['D','Steinpilz'],['E','Herbsttrompete'],['F','Parasol'],['G','Speisemorchel'],['H','Fliegenpilz']];
+const NAME_CARDS=['Parasol','Speisemorchel','Herbsttrompete','Fliegenpilz','Steinpilz','Krause Glucke','Bischofsmütze','Pfifferling'];
+const TERMS={gelappt:'In mehrere größere, abgerundete Teile unterteilt.',Leisten:'Erhabene, häufig verzweigte Rippen an der Hutunterseite.',Poren:'Viele kleine Öffnungen, ähnlich denen eines Schwamms.',gewölbt:'Nach außen gebogen, ähnlich einer Kuppel.',bauchig:'In der Mitte besonders dick oder breit.',gekräuselt:'In viele kleine Wellen und Falten gelegt.',schuppig:'Mit kleinen, schuppenartigen Teilen auf der Oberfläche.',verzweigt:'In mehrere Äste oder Teile aufgeteilt.'};
+const fileOf=id=>id+'.jpg',speciesOf=id=>NAMES.find(n=>SPECIES[n].files.includes(id));const $=id=>document.getElementById(id);
+let phase=1,index=0,groups=Array.from({length:8},()=>[]),groupStates=Array(8).fill(''),hintOpen=Array(8).fill(false),symbolOpen=Array(8).fill(false),hintsAvailable=false,descByGroup=Array(8).fill(null),descResult=Array(8).fill(''),nameByGroup=Array(8).fill(null),nameResult=Array(8).fill(''),selected=null,pickImage=null,history=[],transferred=new Set(),message='',queue=[],wrongHistory=Array.from({length:8},()=>[]),generalHelpExpanded=true,cardHistory=[],overlayState='welcome',helpSeen=false,trainingSteps=[false,false,false,false],transferConfirmed=false;
+const STORAGE_KEY='sortiertisch_v25_progress_1';
+function persist(){
+ try{localStorage.setItem(STORAGE_KEY,JSON.stringify({version:1,phase,index,groups,groupStates,hintOpen,symbolOpen,hintsAvailable,descByGroup,descResult,nameByGroup,nameResult,history,queue,wrongHistory,generalHelpExpanded,cardHistory,overlayState,helpSeen,trainingSteps,transferConfirmed,message}));$('savedInfo').textContent='✓ Fortschritt auf diesem Gerät gespeichert';}
+ catch(e){$('savedInfo').textContent='Speichern nicht möglich – Browserdaten prüfen';}
+}
+function restore(){
+ try{
+ const raw=localStorage.getItem(STORAGE_KEY);if(!raw)return;
+ const s=JSON.parse(raw);if(s.version!==1||!Array.isArray(s.groups)||s.groups.length!==8||!Number.isInteger(s.phase)||s.phase<1||s.phase>4)return;
+ phase=s.phase;index=s.index;groups=s.groups;groupStates=s.groupStates;hintOpen=s.hintOpen;symbolOpen=s.symbolOpen;hintsAvailable=s.hintsAvailable;
+ descByGroup=s.descByGroup;descResult=s.descResult;nameByGroup=s.nameByGroup;nameResult=s.nameResult;history=s.history||[];queue=s.queue||[];wrongHistory=s.wrongHistory||Array.from({length:8},()=>[]);generalHelpExpanded=s.generalHelpExpanded;
+ cardHistory=s.cardHistory||[];overlayState=s.overlayState||'';helpSeen=!!s.helpSeen;trainingSteps=Array.isArray(s.trainingSteps)&&s.trainingSteps.length===4?s.trainingSteps:[false,false,false,false];transferConfirmed=!!s.transferConfirmed;message=s.message||'';
+ }catch(e){console.warn('Fortschritt konnte nicht geladen werden',e)}
+}
+function cardSnapshot(){cardHistory.push({descByGroup:descByGroup.slice(),descResult:descResult.slice(),nameByGroup:nameByGroup.slice(),nameResult:nameResult.slice(),queue:queue.slice(),wrongHistory:wrongHistory.map(a=>a.slice())});if(cardHistory.length>100)cardHistory.shift()}
+function undoCard(){if(!cardHistory.length||(phase!==2&&phase!==3))return;const s=cardHistory.pop();descByGroup=s.descByGroup;descResult=s.descResult;nameByGroup=s.nameByGroup;nameResult=s.nameResult;queue=s.queue;wrongHistory=s.wrongHistory;selected=null;message='';render()}
+function showOverlay(kind){overlayState=kind;updateOverlay();persist()}
+function hideOverlay(){overlayState='';updateOverlay();persist()}
+function updateOverlay(){
+ const screen=$('appOverlay'),content=$('overlayContent'),btn=$('overlayAction');screen.classList.toggle('open',!!overlayState);if(!overlayState)return;
+ let title='',body='',action='',handler=null;
+ const list=items=>'<ol class="steps-ordered">'+items.map(t=>`<li>${t}</li>`).join('')+'</ol>';
+ const help=items=>'<div class="help-list">'+items.map(([ico,t])=>`<div class="help-item"><span class="help-icon" aria-hidden="true">${ico}</span><span>${t}</span></div>`).join('')+'</div>';
+ if(overlayState==='welcome'){
+  title='🌱 Willkommen beim Pilz-Sortiertisch!';
+  body='<p class="lead">Hier entdeckst du verschiedene Pilzarten und bereitest Bilder für deine eigene Bild-KI vor.</p>'+
+   '<div class="welcome-list"><div><span aria-hidden="true">◎</span>Schau dir die Pilze genau an.</div><div><span aria-hidden="true">♙</span>Versuche, die Aufgaben möglichst selbstständig zu lösen.</div><div><span aria-hidden="true">ⓘ</span>Wenn du nicht weiterkommst, nutze die Hilfen.</div></div>';
+  action='Los geht’s!';handler=()=>showOverlay('intro1');
+ }
+ if(overlayState==='intro1'){
+  title='Phase 1 – Pilzbilder sortieren';
+  body='<p class="lead">Deine Aufgabe</p>'+list([
+   'Schau dir das Pilzbild genau an.',
+   'Ordne ähnliche Pilze derselben Gruppe zu. Am Ende sollen acht Gruppen entstehen.',
+   'Ziehe das Bild in eine Gruppe oder tippe erst auf das Bild und dann auf die Gruppe.',
+   'Wenn alle Bilder verteilt sind: <strong>„Gruppen kontrollieren“</strong> anklicken.'
+  ])+'<hr><p>Das hilft dir bei der Bedienung</p>'+help([
+   ['⌕','Lupe: Bild größer ansehen.'],
+   ['↶','Rückgängig: letzten Zug zurücknehmen.'],
+   ['✥','Bilder können jederzeit in andere Gruppen verschoben werden.']
+  ]);
+  action='Loslegen mit Phase 1';handler=hideOverlay;
+ }
+ if(overlayState==='help'){
+  title='🔎 Schau noch einmal genau hin!';
+  body='<p class="lead">Noch nicht alles richtig? Diese Fragen helfen beim Vergleichen.</p><div class="steps"><p><strong>Form:</strong> Welche Gemeinsamkeiten oder Unterschiede erkennst du?</p><p><strong>Stiel:</strong> Ist ein deutlicher Stiel zu sehen?</p><p><strong>Farbe:</strong> Welche Farben fallen dir auf?</p><p><strong>Oberfläche:</strong> Glatt, schuppig, gekräuselt oder wabenartig?</p><p><strong>Hut:</strong> Erkennbar? Sehen alle Hüte gleich aus?</p></div><p class="soft-note">Du kannst die Fragen danach über den Gruppen erneut nachlesen.</p>';
+  action='Weiter sortieren';handler=()=>{generalHelpExpanded=false;hideOverlay()};
+ }
+ const success={success1:['Geschafft!','Du hast alle 40 Pilzbilder richtig in acht Gruppen sortiert. Dabei hast du Gemeinsamkeiten und Unterschiede im Aussehen entdeckt.','Weiter zu Phase 2'],success2:['Super gemacht!','Du hast passende Merkmalsbeschreibungen zu allen acht Pilzgruppen gefunden. Als Nächstes kommen die Artnamen.','Weiter zu Phase 3'],success3:['Hurra!','Du hast alle acht Pilzgruppen richtig benannt. Jetzt bereitest du die Bilder für deine KI vor.','Weiter zur Trainingsansicht']};
+ if(success[overlayState]){const [t,p,b]=success[overlayState];title=t;body=`<div class="hero-icon">🎉</div><p class="lead center">${p}</p>`;action=b;handler=next}
+ if(overlayState==='intro2'){
+  title='Phase 2 – Merkmale zuordnen';
+  body='<p class="lead">Jetzt findest du die passenden Beschreibungen zu deinen Pilzgruppen.</p>'+list([
+   'Lies die Beschreibung.',
+   'Ziehe sie zur passenden Gruppe oder tippe erst die Karte und dann die Gruppe an.',
+   'Unsicher? <strong>„Erstmal überspringen“</strong> nutzen.',
+   'Wenn alle Karten verteilt sind: <strong>„Zuordnungen kontrollieren“</strong> anklicken.'
+  ]);action='Loslegen mit Phase 2';handler=hideOverlay;
+ }
+ if(overlayState==='intro3'){
+  title='Phase 3 – Pilzarten benennen';
+  body='<p class="lead">Damit deine KI später die Pilzarten unterscheiden kann, brauchen die Gruppen jetzt ihre richtigen Namen.</p>'+list([
+   'Lies den Artnamen und die Kurzbeschreibung.',
+   'Ziehe die Karte zur passenden Gruppe oder tippe Karte und Gruppe an.',
+   'Unsicher? <strong>„Erstmal überspringen“</strong> nutzen. Die langen Beschreibungen kannst du aufklappen.',
+   'Wenn alle Karten verteilt sind: <strong>„Zuordnungen kontrollieren“</strong> anklicken.'
+  ]);action='Loslegen mit Phase 3';handler=hideOverlay;
+ }
+ if(overlayState==='intro4'){
+  title='Jetzt Bilder nach ML4Kids übertragen';
+  body='<p class="lead">Deine Pilzgruppen sind richtig benannt. Jetzt überträgst du ihre Bilder in die Trainingskategorien.</p>'+list([
+   'Öffne dein ML4Kids-Projekt.',
+   'Zeige Sortiertisch und ML4Kids nebeneinander.',
+   'Ziehe jedes Bild einmal in die richtige Kategorie.',
+   'Prüfe: fünf Bilder pro Kategorie.'
+  ])+'<p class="soft-note">Die Hilfen zum Splitscreen und zum Ziehen findest du gleich bei der Checkliste.</p>';
+  action='Zur Trainingsansicht';handler=hideOverlay;
+ }
+ content.innerHTML=`<h2 id="overlayTitle">${title}</h2>${body}`;btn.textContent=action;btn.onclick=handler;
+ requestAnimationFrame(()=>btn.focus());
+}
+function setupTrainingLookup(){
+ const root=$('lookupGrid');root.replaceChildren();
+ for(const name of Object.keys(SPECIES)){
+  const item=document.createElement('div');item.className='lookup-item';
+  const title=document.createElement('strong');title.textContent=name;
+  const short=document.createElement('span');short.textContent=SPECIES[name].kurz;
+  item.append(title,short);root.append(item);
+ }
+}
+function ownSpecies(i){const group=groups[i];return group.length===5&&new Set(group.map(speciesOf)).size===1?speciesOf(group[0]):null}
+function allSorted(){return groups.every((g,i)=>g.length===5&&ownSpecies(i))&&groups.flat().length===40}
+function allDone(results){return results.every(r=>r==='green')}
+function save(){history.push({index,groups:groups.map(g=>g.slice()),groupStates:groupStates.slice(),hintOpen:hintOpen.slice(),symbolOpen:symbolOpen.slice(),hintsAvailable});if(history.length>100)history.shift()}
+function undo(){cancelDrag();if(phase!==1||!history.length)return;const s=history.pop();index=s.index;groups=s.groups;groupStates=s.groupStates;hintOpen=s.hintOpen;symbolOpen=s.symbolOpen;hintsAvailable=s.hintsAvailable;pickImage=null;message='';render()}
+function clearChanged(i){if(groupStates[i])groupStates[i]='pending';symbolOpen[i]=false}
+function addCurrent(i){if(phase!==1||index>=40)return;save();groups[i].push(IMAGE_ORDER[index]);index++;clearChanged(i);pickImage=null;message='';render()}
+function moveImage(file,from,to){if(phase!==1||from===to)return;const old=groups[from].indexOf(file);if(old<0)return;save();groups[from].splice(old,1);groups[to].push(file);clearChanged(from);clearChanged(to);pickImage=null;message='';render()}
+function checkGroups(){if(phase!==1||index!==40)return;if(!hintsAvailable)generalHelpExpanded=true;hintsAvailable=true;groups.forEach((g,i)=>{const kinds=new Set(g.map(speciesOf));groupStates[i]=g.length===0?'':kinds.size>1?'red':g.length===5?'green':'orange'});message=allSorted()?'Alle Bildgruppen sind richtig!':'Schau dir die Rückmeldungen an und verbessere bei Bedarf deine Gruppen.';render();if(allSorted())showOverlay('success1');else if(!helpSeen){helpSeen=true;showOverlay('help')}}
+function row(parent,title,text){const d=document.createElement('div');d.className='description-row';const b=document.createElement('strong');b.textContent=title;const span=document.createElement('span');const regex=/\b(gelappt(?:er|en|e|es)?|Leisten|Poren|gewölbt(?:er|en|e|es)?|bauchig(?:er|en|e|es)?|gekräuselt(?:er|en|e|es)?|schuppig(?:er|en|e|es)?|verzweigt(?:er|en|e|es)?)\b/gi;let last=0,m;while((m=regex.exec(text))){span.append(document.createTextNode(text.slice(last,m.index)));const key=Object.keys(TERMS).find(k=>m[0].toLowerCase().startsWith(k.toLowerCase()));if(key){const btn=document.createElement('button');btn.className='term';btn.type='button';btn.textContent=m[0];btn.title='Begriff erklären';btn.addEventListener('click',e=>{e.stopPropagation();showTerm(key)});span.append(btn)}else span.append(document.createTextNode(m[0]));last=regex.lastIndex}span.append(document.createTextNode(text.slice(last)));d.append(b,span);parent.append(d)}
+function descriptionContent(spec,container){const d=SPECIES[spec];row(container,'Form',d.form);row(container,'Farbe',d.farbe);row(container,'Struktur',d.struktur);if(d.hilfe)row(container,'Erkennungshilfe',d.hilfe)}
+function statusFor(r,kind){if(r==='green')return '✓ Richtig zugeordnet und gesperrt';if(r==='orange')return '◉ Noch nicht passend – vergleiche erneut';return kind==='changed'?'Gruppe verändert – bitte erneut kontrollieren':''}
+function phaseKind(){return phase===2?'desc':'name'}
+function valuesFor(kind){return kind==='desc'?descByGroup:nameByGroup}
+function resultsFor(kind){return kind==='desc'?descResult:nameResult}
+function fullQueue(kind){return kind==='desc'?DESCRIPTIONS.map(d=>d[0]):NAME_CARDS.slice()}
+function nameForKey(kind,key){return kind==='desc'?`Beschreibung ${key}`:key}
+function addToQueue(key){if(key&&!queue.includes(key))queue.push(key)}
+function skipCard(){if((phase!==2&&phase!==3)||queue.length===0)return;cardSnapshot();queue.push(queue.shift());selected=null;message='';render()}
+function assign(kind,key,i){
+ if(phase!==(kind==='desc'?2:3))return;
+ const values=valuesFor(kind),results=resultsFor(kind);
+ if(results[i]==='green')return;
+ const source=values.indexOf(key),fromQueue=queue[0]===key;
+ if(!fromQueue&&(source<0||results[source]==='green'))return;
+ if(source===i)return;
+ cardSnapshot();
+ const displaced=values[i];
+ if(source>=0){values[source]=null;results[source]='';}
+ values[i]=key;results[i]='';
+ if(fromQueue)queue.shift();
+ if(displaced&&displaced!==key)addToQueue(displaced);
+ selected=null;message='';render();
+ requestAnimationFrame(()=>document.getElementById('bankSection')?.scrollIntoView({block:'start',behavior:'smooth'}));
+}
+function checkPairs(kind){
+ if(phase!==(kind==='desc'?2:3)||queue.length)return;
+ const values=valuesFor(kind),results=resultsFor(kind);
+ if(values.some(v=>!v))return;
+ let correct=0,incorrect=0,returned=[];
+ groups.forEach((g,i)=>{
+  if(results[i]==='green'){correct++;return}
+  const actual=ownSpecies(i);
+  const key=values[i];
+  const chosen=kind==='desc'?DESCRIPTIONS.find(d=>d[0]===key)?.[1]:key;
+  if(chosen===actual){results[i]='green';correct++}
+  else{
+   incorrect++;results[i]='orange';
+   if(!wrongHistory[i].includes(key))wrongHistory[i].push(key);
+   returned.push(key);values[i]=null;
+  }
+ });
+ // Keep the original card order A–H, or the predefined name-card order.
+ queue=fullQueue(kind).filter(k=>returned.includes(k));
+ selected=null;
+ if(!incorrect)message=kind==='desc'?'🎉 Hurra! Du hast alle acht Pilzgruppen mit den passenden Merkmalsbeschreibungen verbunden. Jetzt findest du heraus, wie die Pilzarten heißen!':'🎉 Hurra! Du hast alle acht Pilzarten richtig benannt. Jetzt kannst du die Bilder für deine KI verwenden!';
+ else message=`${correct} von 8 Zuordnungen passen! ${incorrect===1?'Eine Karte kommt':'Die übrigen '+incorrect+' Karten kommen'} noch einmal dran. Achte auf die orangefarbenen Hinweise bei den Gruppen.`;
+ render();if(!incorrect)showOverlay(kind==='desc'?'success2':'success3');
+}
+function next(){
+ if(phase===1&&allSorted()){phase=2;queue=fullQueue('desc');wrongHistory=Array.from({length:8},()=>[]);message=''}
+ else if(phase===2&&allDone(descResult)){phase=3;queue=fullQueue('name');wrongHistory=Array.from({length:8},()=>[]);message=''}
+ else if(phase===3&&allDone(nameResult)){phase=4;queue=[];message=''}else return;
+ selected=null;pickImage=null;cardHistory=[];cancelDrag();hidePreview();render();showOverlay('intro'+phase);window.scrollTo({top:0,behavior:'smooth'});
+}
+function descCard(){return phase===2}
+function renderCards(){
+ const section=$('bankSection');section.hidden=phase!==2&&phase!==3;
+ if(section.hidden)return;
+ const kind=phaseKind(),isDesc=kind==='desc';
+ $('bankTitle').textContent=isDesc?'Eine Merkmalsbeschreibung nach der anderen':'Ein Artname nach dem anderen';
+ $('bankIntro').textContent=isDesc?'Lies die aktuelle Beschreibung. Ziehe sie zu einer passenden Bildgruppe oder wähle erst die Karte und dann die Gruppe. Schwierige Begriffe kannst du antippen.':'Ordne den Artnamen mit seiner kurzen Beschreibung einer Bildgruppe zu. Die langen Beschreibungen aus Phase 2 kannst du unten aufklappen.';
+ $('undoCardBtn').disabled=!cardHistory.length;const bank=$('bank');bank.replaceChildren();bank.className='cards single-card-bank';
+ const info=document.createElement('div');info.className='queue-progress';
+ const assigned=valuesFor(kind).filter(Boolean).length;
+ info.textContent=`${assigned} von 8 Karten zugeordnet · ${queue.length} noch offen`;
+ bank.append(info);
+ if(!queue.length){const done=document.createElement('div');done.className='queue-complete';done.textContent='Alle Karten sind zugeordnet. Kontrolliere jetzt deine Zuordnungen.';bank.append(done);return}
+ const key=queue[0];const species=isDesc?DESCRIPTIONS.find(d=>d[0]===key)[1]:key;
+ const card=document.createElement('article');card.className='card current-card'+(selected?.key===key?' active':'');card.tabIndex=0;card.setAttribute('role','button');card.setAttribute('aria-label',`${nameForKey(kind,key)} auswählen`);
+ const heading=document.createElement('h3');if(isDesc){const u=document.createElement('u');u.textContent='Beschreibung '+key;heading.append(u)}else heading.textContent=key;card.append(heading);
+ if(isDesc)descriptionContent(species,card);else{const p=document.createElement('p');p.textContent=SPECIES[species].kurz;card.append(p)}
+ const note=document.createElement('p');note.className='small muted';note.textContent='Karte anklicken und danach eine Gruppe auswählen – oder direkt zur Gruppe ziehen.';card.append(note);
+ card.addEventListener('click',e=>{if(e.target.closest('.term')||Date.now()<suppressClickUntil)return;selected=selected?.key===key?null:{kind,key};render()});
+ card.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){if(e.target!==card)return;e.preventDefault();card.click()}});
+ attachInternalDrag(card,{type:kind,key});bank.append(card);
+ const skip=document.createElement('button');skip.type='button';skip.className='secondary skip-btn';skip.textContent='↪ Erstmal überspringen';skip.addEventListener('click',skipCard);bank.append(skip);
+}
+function makeDetails(spec,summary){const det=document.createElement('details');det.className='description-details';const s=document.createElement('summary');s.textContent=summary;det.append(s);const content=document.createElement('div');descriptionContent(spec,content);det.append(content);return det}
+function groupHint(g,i,parent){if(!hintsAvailable||groupStates[i]!=='red')return;const helper=document.createElement('details');helper.className='help';helper.open=hintOpen[i];const summary=document.createElement('summary');summary.textContent='Zusätzliche Hilfe (freiwillig)';helper.append(summary);helper.addEventListener('toggle',()=>{if(hintOpen[i]!==helper.open){hintOpen[i]=helper.open;persist()}});const counts=Object.values(g.reduce((o,f)=>{const n=speciesOf(f);o[n]=(o[n]||0)+1;return o},{})).sort((a,b)=>b-a);const countsText=counts.map((n,k)=>n+' '+(n===1?'Bild':'Bilder')).join(' + ');const p=document.createElement('p');p.className='small';p.textContent=`${countsText} gehören jeweils zu einer Pilzart.`;helper.append(p);const btn=document.createElement('button');btn.className='secondary tiny';btn.textContent=symbolOpen[i]?'Weitere Hilfe ausblenden':'Weitere Hilfe anzeigen';btn.addEventListener('click',e=>{e.stopPropagation();hintOpen[i]=true;symbolOpen[i]=!symbolOpen[i];render()});helper.append(btn);const fine=document.createElement('p');fine.className='small muted';fine.textContent='Gleiche Farben und Symbole zeigen Bilder derselben Pilzart. Das gilt nur innerhalb dieser Gruppe.';helper.append(fine);parent.append(helper)}
+function renderGroups(){const root=$('groups');root.replaceChildren();root.classList.toggle('training',phase===4);for(let i=0;i<8;i++){const g=groups[i],group=document.createElement('section');group.className='group';group.dataset.index=i;const state=phase===1?groupStates[i]:phase===2?descResult[i]:phase===3?nameResult[i]:'';if(state)group.classList.add(state);if(selected||pickImage)group.classList.add('pick-target');const head=document.createElement('div');head.className='group-head';const title=document.createElement('strong');title.textContent=`Gruppe ${i+1}`;head.append(title);const meta=document.createElement('span');meta.className='muted small';meta.textContent=`${g.length} Bilder`;head.append(meta);group.append(head);if(phase===4){const train=document.createElement('div');train.className='training-head';const n=document.createElement('strong');n.textContent=nameByGroup[i];train.append(n);group.append(train)}if(phase===1&&state){const s=document.createElement('span');s.className='status '+state;s.textContent=state==='green'?'✓ Vollständig richtig (5 Bilder)':state==='orange'?'◉ Eine Pilzart, aber noch unvollständig. Schau nach, ob weitere Bilder in anderen Gruppen liegen.':state==='red'?'! Hier sind verschiedene Pilzarten gemischt':'Gruppe verändert – bitte erneut kontrollieren';group.append(s)}if(phase===2||phase===3){const result=phase===2?descResult[i]:nameResult[i];if(result){const s=document.createElement('span');s.className='status '+result;s.textContent=statusFor(result);group.append(s)}}
+const grid=document.createElement('div');grid.className='thumbs';if(!g.length){const empty=document.createElement('div');empty.className='empty';empty.textContent='Hier Bilder ablegen';grid.append(empty)}const localSpecies=[...new Set(g.map(speciesOf))];const markMap=['●','■','▲','◆','★','⬟','♥','✚'];const colorMap=['#3276b9','#ab7200','#a63850','#347e59','#7949a3','#995a37','#48606c','#b14b93'];for(const file of g){const box=document.createElement('div');box.className='thumb-box';if(pickImage&&pickImage.file===file)box.classList.add('pick');const img=document.createElement('img');img.className='thumb';img.src=fileOf(file);img.alt=`Pilzbild ${file}`;img.draggable=phase===4;box.append(img);if(phase===1){attachInternalDrag(img,{type:'image',file,from:i});img.addEventListener('click',()=>{if(Date.now()<suppressClickUntil)return;pickImage=pickImage?.file===file?null:{file,from:i};selected=null;render()});if(symbolOpen[i]&&groupStates[i]==='red'){const at=localSpecies.indexOf(speciesOf(file));const badge=document.createElement('span');badge.className='thumb-mark';badge.style.color=colorMap[at];badge.textContent=markMap[at];box.append(badge)}const preview=document.createElement('button');preview.type='button';preview.className='thumb-zoom';preview.textContent='⌕';preview.title='Bild größer ansehen';preview.setAttribute('aria-label',`Bild ${file} größer ansehen`);preview.addEventListener('click',e=>{e.stopPropagation();showPreview(file)});box.append(preview)}else if(phase===2||phase===3){img.style.cursor='zoom-in';img.addEventListener('click',e=>{e.stopPropagation();showPreview(file)})}else{img.addEventListener('dragstart',e=>{const uri=new URL(fileOf(file),location.href).href;try{e.dataTransfer.setData('text/uri-list',uri);e.dataTransfer.setData('text/plain',uri);e.dataTransfer.effectAllowed='copy'}catch(err){} });img.addEventListener('dragend',()=>{});}grid.append(box)}group.append(grid);if(phase===1)groupHint(g,i,group);
+if(phase===2||phase===3){
+ const kind=phaseKind(),values=valuesFor(kind),results=resultsFor(kind),locked=results[i]==='green',picked=values[i];
+ if(picked){
+  const assignedCard=document.createElement('div');assignedCard.className='assigned-card'+(locked?' locked':'');
+  const title=document.createElement('strong');title.textContent=kind==='desc'?`Beschreibung ${picked}`:picked;assignedCard.append(title);
+  if(locked){const lock=document.createElement('span');lock.textContent='  ✓ Richtig · gesperrt';lock.className='small';assignedCard.append(lock)}
+  else{const un=document.createElement('span');un.className='small muted';un.textContent='  · Noch nicht kontrolliert';assignedCard.append(un)}
+  group.append(assignedCard);
+  if(!locked){
+    assignedCard.classList.add('card-assigned-interactive');assignedCard.tabIndex=0;assignedCard.setAttribute('role','button');assignedCard.title='Karte auswählen, um sie einer anderen Gruppe zuzuordnen';
+    assignedCard.addEventListener('click',e=>{e.stopPropagation();if(Date.now()<suppressClickUntil)return;selected=selected?.key===picked?null:{kind,key:picked,from:i};render()});
+    assignedCard.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();assignedCard.click()}});
+    attachInternalDrag(assignedCard,{type:kind,key:picked,from:i});
+    const returnBtn=document.createElement('button');returnBtn.type='button';returnBtn.className='secondary tiny';returnBtn.style.marginLeft='8px';returnBtn.textContent='Karte zurücknehmen';
+    returnBtn.addEventListener('click',e=>{e.stopPropagation();cardSnapshot();values[i]=null;results[i]='';addToQueue(picked);selected=null;render()});assignedCard.append(returnBtn);
+  }
+  if(kind==='desc'){const spec=DESCRIPTIONS.find(d=>d[0]===picked)?.[1];group.append(makeDetails(spec,`Beschreibung ${picked} anzeigen`))}
+  else{const p=document.createElement('p');p.className='small';p.textContent=SPECIES[picked].kurz;group.append(p)}
+ }else if(!locked){const empty=document.createElement('p');empty.className='small muted';empty.textContent='Noch keine Karte zugeordnet';group.append(empty)}
+ // Always allow looking back at phase 2 in phase 3.
+ if(kind==='name'){const real=ownSpecies(i);if(real)group.append(makeDetails(real,'Ausführliche Beschreibung aus Phase 2 anzeigen'))}
+ if(wrongHistory[i].length&&!locked){
+  const bad=document.createElement('div');bad.className='wrong-history';
+  const names=wrongHistory[i].map(k=>nameForKey(kind,k));
+  bad.textContent=`⚠ Hier ${names.length===1?'passte':'passten'} bisher nicht: ${names.join(', ')}. Vergleiche noch einmal die Merkmale.`;
+  group.append(bad);
+ }
+ if(!locked){
+  group.classList.add('available-target');
+  group.addEventListener('click',e=>{
+   if(e.target.closest('button,details,.thumb-box'))return;
+   if(selected?.kind===kind)assign(kind,selected.key,i);
+  });
+ }
+}
+if(phase===1){group.addEventListener('click',e=>{if(e.target.closest('button,details,.thumb-box'))return;if(pickImage){if(pickImage.from===null)addCurrent(i);else moveImage(pickImage.file,pickImage.from,i)}else if(index<40)addCurrent(i)})}root.append(group)}}
+function render(){cancelDrag();const titles={1:'Phase 1 · Pilzbilder sortieren',2:'Phase 2 · Merkmalsbeschreibungen zuordnen',3:'Phase 3 · Artnamen finden',4:'Trainingsansicht · Bilder nach ML4Kids übertragen'};$('phaseTitle').textContent=titles[phase];const intro={1:'Schau dir die Pilzbilder genau an. Gehören zwei Bilder zur gleichen Pilzart? Dann lege sie in dieselbe Gruppe. Wenn nicht, beginne eine neue Gruppe. Insgesamt sollen acht Gruppen entstehen.',2:'Alle Pilzbilder sind jetzt richtig sortiert. Ordne jeder Gruppe die passende Beschreibung A–H zu. Die Artnamen werden erst im nächsten Schritt gezeigt.',3:'Damit deine KI später die Pilzarten unterscheiden kann, brauchen die Gruppen jetzt ihre richtigen Namen. Ordne die Karten mit Artname und Kurzbeschreibung zu.',4:'Die Namen und Merkmale sind nun richtig zugeordnet. Übertrage die fünf Bilder jeder Gruppe in die gleichnamige Kategorie bei ML4Kids.'};$('phaseIntro').textContent=intro[phase];$('phaseNotice').innerHTML='';if(message){const d=document.createElement('div');d.className='phase-message '+((phase===1&&allSorted())||(phase===2&&allDone(descResult))||(phase===3&&allDone(nameResult))?'good':'warn');d.textContent=message;$('phaseNotice').append(d)}$('phase1Current').hidden=phase!==1;$('generalHelp').hidden=phase!==1||!hintsAvailable;$('checklist').hidden=!generalHelpExpanded;$('toggleGeneralHelp').textContent=generalHelpExpanded?'Hinweise einklappen':'Hinweise anzeigen';$('trainingNote').hidden=phase!==4;if(phase===1){$('imageProgress').textContent=`${index} von 40 Bildern zugeordnet`;$('progressFill').style.width=`${index/40*100}%`;$('undoBtn').disabled=!history.length;$('currentWrap').hidden=index>=40;if(index<40)$('currentImage').src=fileOf(IMAGE_ORDER[index]);$('currentPreview').hidden=index>=40}$('checkBtn').hidden=phase===4;$('nextBtn').hidden=phase===4;const check=$('checkBtn');check.textContent=phase===1?'Gruppen kontrollieren':'Zuordnungen kontrollieren';check.disabled=phase===1?index!==40:queue.length>0||(phase===2?descByGroup:nameByGroup).some(v=>!v);if((phase===2||phase===3)&&allDone(phase===2?descResult:nameResult))check.disabled=true;const next=$('nextBtn');next.textContent=phase===1?'Weiter: Merkmalsbeschreibungen':phase===2?'Weiter: Artnamen':'Weiter zum KI-Training';next.hidden=true;$('bottomInfo').textContent=phase===1?`8 Gruppen · ${index} von 40 Bildern sortiert`:phase===2?`${descByGroup.filter(Boolean).length} von 8 Beschreibungen zugeordnet`:phase===3?`${nameByGroup.filter(Boolean).length} von 8 Artnamen zugeordnet`:'Die Gruppen sind gesperrt. Ziehe die Bilder nach ML4Kids.';if(phase===4){document.querySelectorAll('#trainingChecks input').forEach((el,i)=>el.checked=trainingSteps[i]);$('transferConfirmed').disabled=!trainingSteps.every(Boolean)||transferConfirmed;$('transferCompletion').hidden=!transferConfirmed};renderCards();renderGroups();persist()}
+function showTerm(key){$('termTitle').textContent=key[0].toUpperCase()+key.slice(1);$('termText').textContent=TERMS[key];$('termDialog').classList.add('open')}
+function showPreview(file){if(phase===4)return;$('previewImg').src=fileOf(file);$('preview').classList.add('open')}
+function hidePreview(){$('preview').classList.remove('open')}
+let drag=null,suppressClickUntil=0;
+function cancelDrag(){
+ if(drag?.ghost)drag.ghost.remove();drag=null;
+ document.querySelectorAll('.pointer-ghost').forEach(e=>e.remove());
+ document.querySelectorAll('.group.hover').forEach(e=>e.classList.remove('hover'));
+}
+function attachInternalDrag(el,payload){
+ el.draggable=false;
+ el.addEventListener('dragstart',e=>e.preventDefault());
+ el.addEventListener('pointerdown',e=>{
+  if((e.pointerType==='mouse'&&e.button!==0)||e.target.closest('button,.term,summary'))return;
+  cancelDrag();
+  drag={payload:{...payload},id:e.pointerId,el,x:e.clientX,y:e.clientY,moved:false,ghost:null};
+ });
+ el.addEventListener('pointermove',e=>{
+  if(!drag||drag.el!==el||drag.id!==e.pointerId)return;
+  const delta=Math.hypot(e.clientX-drag.x,e.clientY-drag.y);
+  if(delta<12&&!drag.moved)return;
+  if(!drag.moved){
+   drag.moved=true;
+   try{el.setPointerCapture(e.pointerId)}catch(_){}
+   const ghost=document.createElement('div');ghost.className='pointer-ghost';
+   if(drag.payload.type==='image'||drag.payload.type==='current'){
+    const im=document.createElement('img');im.src=fileOf(drag.payload.file);ghost.append(im);
+   }else ghost.textContent=drag.payload.type==='desc'?`Beschreibung ${drag.payload.key}`:drag.payload.key;
+   document.body.append(ghost);drag.ghost=ghost;
+  }
+  e.preventDefault();
+  drag.ghost.style.left=e.clientX+'px';drag.ghost.style.top=e.clientY+'px';
+  document.querySelectorAll('.group.hover').forEach(g=>g.classList.remove('hover'));
+  const target=document.elementFromPoint(e.clientX,e.clientY)?.closest('.group');
+  if(target)target.classList.add('hover');
+ });
+ el.addEventListener('pointerup',e=>{
+  if(!drag||drag.el!==el||drag.id!==e.pointerId)return;
+  const data=drag.payload,moved=drag.moved;
+  const target=moved?document.elementFromPoint(e.clientX,e.clientY)?.closest('.group'):null;
+  if(moved)suppressClickUntil=Date.now()+350;
+  cancelDrag();
+  if(moved&&target){
+   const to=Number(target.dataset.index);
+   if(data.type==='current')addCurrent(to);
+   else if(data.type==='image')moveImage(data.file,data.from,to);
+   else assign(data.type,data.key,to);
+  }
+ });
+ el.addEventListener('pointercancel',cancelDrag);
+ el.addEventListener('lostpointercapture',cancelDrag);
+}
+window.addEventListener('blur',cancelDrag);
+document.addEventListener('visibilitychange',()=>{if(document.hidden)cancelDrag()});
+window.addEventListener('pointerup',()=>{if(drag?.moved)cancelDrag()});
+window.addEventListener('pointercancel',cancelDrag);
+$('currentImage').addEventListener('click',()=>{if(Date.now()<suppressClickUntil)return;pickImage={file:IMAGE_ORDER[index],from:null};selected=null;render()});attachInternalDrag($('currentImage'),{type:'current'}); // Bei jedem Wechsel wird die aktive Bild-ID beim Drop aus IMAGE_ORDER gelesen.
+// Für das aktuelle Bild eigener Drag-Endpunkt.
+// Die wiederverwendete Quelle muss ihre konkrete aktuelle Bild-ID zum Zeitpunkt des Draggens kennen.
+$('currentImage').addEventListener('pointerdown',()=>{if(drag&&drag.payload.type==='current')drag.payload={type:'current',file:IMAGE_ORDER[index]}});
+$('undoCardBtn').addEventListener('click',undoCard);$('showTask').addEventListener('click',()=>showOverlay('intro'+phase));$('restartBtn').addEventListener('click',()=>{if(confirm('Wirklich neu beginnen? Alle gespeicherten Zuordnungen gehen verloren.')){localStorage.removeItem(STORAGE_KEY);location.reload()}});document.querySelectorAll('#trainingChecks input').forEach(el=>el.addEventListener('change',()=>{trainingSteps[Number(el.dataset.step)]=el.checked;render()}));$('transferConfirmed').addEventListener('click',()=>{if(!trainingSteps.every(Boolean))return;transferConfirmed=true;render();$('transferCompletion').scrollIntoView({behavior:'smooth',block:'center'})});$('toggleGeneralHelp').addEventListener('click',()=>{generalHelpExpanded=!generalHelpExpanded;render()});$('undoBtn').addEventListener('click',undo);$('currentPreview').addEventListener('click',()=>{if(index<40)showPreview(IMAGE_ORDER[index])});$('checkBtn').addEventListener('click',()=>phase===1?checkGroups():checkPairs(phase===2?'desc':'name'));$('nextBtn').addEventListener('click',next);$('modalClose').addEventListener('click',()=>$('modal').classList.remove('open'));$('modal').addEventListener('click',e=>{if(e.target===$('modal'))$('modal').classList.remove('open')});$('termClose').addEventListener('click',()=>$('termDialog').classList.remove('open'));$('termDialog').addEventListener('click',e=>{if(e.target===$('termDialog'))$('termDialog').classList.remove('open')});$('previewClose').addEventListener('click',hidePreview);document.addEventListener('keydown',e=>{if(e.key==='Escape'){hidePreview();$('termDialog').classList.remove('open');$('modal').classList.remove('open')}});
+setupTrainingLookup();restore();render();updateOverlay();
+</script></body></html>
